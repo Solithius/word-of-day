@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monthly calendar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Cormorant+SC:wght@600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;width:100%;height:100%;background:transparent;overflow:hidden}
+:root{--u:min(calc(100vw/240),calc(100vh/270))}
+.wrap{box-sizing:border-box;width:100%;height:100%;padding:calc(var(--u)*8) calc(var(--u)*8);display:flex;flex-direction:column;color:#f2eef1;font-family:'Cormorant Garamond',serif;font-weight:600;user-select:none;cursor:default}
+.title{text-align:center;font:600 calc(var(--u)*24)/1 'Cormorant SC',serif;letter-spacing:.14em;color:#E8A3CF;text-transform:uppercase;padding-bottom:calc(var(--u)*2)}
+.year{text-align:center;font:600 calc(var(--u)*13)/1 'Cormorant SC',serif;letter-spacing:.2em;color:#b3a8b1;margin-bottom:calc(var(--u)*8)}
+.dow,.grid{display:grid;grid-template-columns:repeat(7,1fr)}
+.dow div{text-align:center;font:600 calc(var(--u)*12)/1 'Cormorant SC',serif;letter-spacing:.08em;color:#b3a8b1;padding-bottom:calc(var(--u)*5);border-bottom:1px solid #5a4a57}
+.grid{flex:1;grid-auto-rows:1fr;margin-top:calc(var(--u)*3)}
+.d{display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*19);line-height:1;color:#f2eef1}
+.d.o{color:#5f565d}
+.d.we{color:#cdb6c6}
+.d.o.we{color:#5f565d}
+.d span{display:flex;align-items:center;justify-content:center;width:calc(var(--u)*29);height:calc(var(--u)*29);border-radius:50%}
+.d.t span{background:#E8A3CF;color:#141014}
+</style></head><body>
+<div class="wrap"><div class="title" id="t"></div><div class="year" id="y"></div>
+<div class="dow"><div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div></div>
+<div class="grid" id="g"></div></div>
+<script>
+var MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var shown='';
+function render(){
+  var n=new Date(),Y=n.getFullYear(),M=n.getMonth(),D=n.getDate(),key=Y+'-'+M+'-'+D;
+  if(key===shown)return;shown=key;
+  document.getElementById('t').textContent=MN[M];
+  document.getElementById('y').textContent=Y;
+  var first=new Date(Y,M,1).getDay(),dim=new Date(Y,M+1,0).getDate(),prev=new Date(Y,M,0).getDate();
+  var weeks=Math.ceil((first+dim)/7),cells=weeks*7,h='';
+  for(var i=0;i<cells;i++){
+    var dn=i-first+1,o=false,t=false,num=dn;
+    if(dn<1){num=prev+dn;o=true}else if(dn>dim){num=dn-dim;o=true}else if(dn===D)t=true;
+    var we=(i%7===0||i%7===6);
+    h+='<div class="d'+(o?' o':'')+(we?' we':'')+(t?' t':'')+'"><span>'+num+'</span></div>';
+  }
+  document.getElementById('g').innerHTML=h;
+}
+render();setInterval(render,60000);
+</script></body></html>
