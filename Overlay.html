@@ -321,7 +321,7 @@ LAYERS.butterflies=function(mult){
     var c=COL[(Math.random()*COL.length)|0];
     b.x=rnd(W*.1,W*.9);b.y=rnd(H*.2,H*.8);b.ang=rnd(0,6.283);b.sp=rnd(46,80);
     b.f1=rnd(.2,.4);b.p1=rnd(0,6.283);b.f2=rnd(.5,.9);b.p2=rnd(0,6.283);
-    b.ph=rnd(0,6.283);b.fl=rnd(11,16);b.s=rnd(10,14);b.c1=c[0];b.c2=c[1];
+    b.ph=rnd(0,6.283);b.fl=rnd(11,16);(10,14);b.c1=c[0];b.c2=c[1];
   }
   function wing(s,w,sg,c1,c2){
     g.save();g.scale(sg*w,1);
@@ -582,7 +582,7 @@ LAYERS.bats=function(mult){
   function make(b,first){
     b.dir=Math.random()<.5?1:-1;b.x=b.dir>0?-70:W+70;b.y0=rnd(H*.1,H*.7);b.sp=rnd(90,170);
     b.wa=rnd(30,90);b.wf=rnd(.6,1.3);b.wp=rnd(0,6.283);b.fp=rnd(0,6.283);b.ff=rnd(9,13);
-    b.s=rnd(17,27);b.delay=first?rnd(0,6):rnd(2,9);b.y=b.y0;
+    b.s=rnd(11,18);b.delay=first?rnd(0,6):rnd(2,9);b.y=b.y0;
     if(first)b.x=rnd(0,W);
   }
   function wing(s,sg,f){
@@ -628,7 +628,7 @@ LAYERS.bats=function(mult){
 LAYERS.ghosts=function(mult){
   var G=[];
   function make(o,first){
-    o.x=rnd(W*.06,W*.94);o.y=rnd(H*.15,H*.8);o.s=rnd(30,56);o.vx=rnd(-14,14);o.vy=rnd(-6,4);
+    o.x=rnd(W*.06,W*.94);o.y=rnd(H*.15,H*.8);o.s=rnd(20,36);o.vx=rnd(-14,14);o.vy=rnd(-6,4);
     o.bf=rnd(.5,1);o.bp=rnd(0,6.283);o.life=rnd(14,24);o.age=first?rnd(0,o.life):0;o.w=rnd(0,6.283);
   }
   return{
